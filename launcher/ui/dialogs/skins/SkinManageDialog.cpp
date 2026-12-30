@@ -298,7 +298,11 @@ void SkinManageDialog::accept()
     skinUpload->addNetAction(makeSkinUploadRequest(m_acct->accessToken(), skin->getPath(), skin->getModelString()));
 
     auto selectedCape = skin->getCapeId();
-    if (selectedCape != m_acct->accountData()->minecraftProfile.currentCape) {
+    const auto& profile = m_acct->accountData()->minecraftProfile;
+    auto cape = profile.capes.constFind(selectedCape);
+    const bool isCustomCape =
+        cape != profile.capes.cend() && !cape->url.startsWith("https://textures.minecraft.net/");
+    if (!isCustomCape && selectedCape != profile.currentCape) {
         skinUpload->addNetAction(makeCapeChangeRequest(m_acct->accessToken(), selectedCape));
     }
 
