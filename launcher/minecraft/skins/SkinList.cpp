@@ -88,7 +88,12 @@ bool SkinList::update()
     }
 
     bool needsSave = false;
-    const auto& skin = m_acct->accountData()->minecraftProfile.skin;
+    const auto& profile = m_acct->accountData()->minecraftProfile;
+    const auto& skin = profile.skin;
+    const auto hasCustomCape = [&profile](const SkinModel& selectedSkin) {
+        auto cape = profile.capes.constFind(selectedSkin.getCapeId());
+        return cape != profile.capes.cend() && !cape->url.startsWith("https://textures.minecraft.net/");
+    };
     if (!skin.url.isEmpty() && !skin.data.isEmpty()) {
         QPixmap skinTexture;
         SkinModel* nskin = nullptr;
