@@ -118,7 +118,9 @@ bool SkinList::update()
                 needsSave = true;
             }
         } else {
-            nskin->setCapeId(m_acct->accountData()->minecraftProfile.currentCape);
+            if (!hasCustomCape(*nskin)) {
+                nskin->setCapeId(profile.currentCape);
+            }
             nskin->setModel(skin.variant.toUpper() == "SLIM" ? SkinModel::SLIM : SkinModel::CLASSIC);
         }
     }
